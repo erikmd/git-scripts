@@ -332,10 +332,10 @@ prune() {
     # shellcheck disable=SC2207
     local -a pr_remotes=($(git remote | grep -Ex '.*-fork-for-pr-[0-9]+'))
     # shellcheck disable=SC2207
-    local -a unused_pr_remotes=($(printf '%s\n' "${pr_remotes[@]}" | grep -vxFf <(printf '%s\n' "${used_remotes[@]}")))
+    local -a unused_pr_remotes=($(printf '%s\n' ${pr_remotes[@]+"${pr_remotes[@]}"} | grep -vxFf <(printf '%s\n' ${used_remotes[@]+"${used_remotes[@]}"})))
 
     local r
-    for r in "${unused_pr_remotes[@]}"; do
+    for r in ${unused_pr_remotes[@]+"${unused_pr_remotes[@]}"}; do
         git remote remove "$r"
         # This complements the output of `git branch` which writes to stdout
         echo "Removed remote $r"
